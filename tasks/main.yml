@@ -3,6 +3,12 @@
 - name: Install intranet-termserv required packages
   import_tasks: install_pkgs.yml
 
+- name: Add user xrdp to ssl-cert group
+  ansible.builtin.user:
+    name: xrdp
+    groups: ssl-cert
+    append: yes
+
 - name: Get linux users settings from Json
   set_fact:
     intranet_termserv_users_settings: "{{ lookup('file',intranet_termserv_linux_users) | from_json }}"
