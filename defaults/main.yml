@@ -1,5 +1,6 @@
 ---
 # defaults file for intranet-termserv
+no_debug: true
 
 intranet_termserv_debian_required_packages:
   - samba
