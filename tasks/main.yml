@@ -32,7 +32,10 @@
     state: started
 
 - name: Create samba users
-  shell: "(echo {{ item['smbpasswd'] }}; echo {{ item['smbpasswd'] }}) | smbpasswd -s -a {{ item['name'] }}"
+  shell: |
+    (export SMBPWD='{{ item['smbpasswd'] }}' && echo -E "$SMBPWD" && echo -E "$SMBPWD") | smbpasswd -s -a {{ item['name'] }}
+  args:
+    executable: /bin/bash
   with_items:
     - "{{intranet_termserv_samba_users}}"
   no_log: "{{ no_debug }}"
