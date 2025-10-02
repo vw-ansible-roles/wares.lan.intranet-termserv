@@ -74,7 +74,3 @@
 - name: Set Mate as X session manager
   ansible.builtin.shell:
     cmd: "{{ intranet_termserv_setxsessionmgr_cmd }}"
-
-- name: Reboot
-  reboot:
-    reboot_timeout: 300
